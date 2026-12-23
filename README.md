@@ -4,7 +4,7 @@ Personal site for Courtney Mamuscia, fractional CMO and growth architect. One st
 
 The December 2026 refresh adds AI-native marketing, a 2026 deliverables gallery, the Henrich Advisory timeline, the RGB Spectrum rebrand, and the Inertia Systems to Blade AI migration. Roles, dates, and metrics come from her AEC resume, the earlier site, and public pages. The site says **20+ years** of experience. Do not shorten that to "10+" or drop the plus.
 
-The Blade AI case uses Courtney's original homepage export, not the later redesign on the live Inertia site. Brand-book pages come from Blade AI Brand Guidelines and Standards V1.0, August 2026.
+The work section opens with the Inertia Systems to Blade AI case: Courtney's original homepage, the brand book, the banner, and the Groundbreak booth poster. That case uses her original homepage export, not the later redesign on the live Inertia site. Brand-book pages come from Blade AI Brand Guidelines and Standards V1.0, August 2026.
 
 Do not add a street address, a phone number, or reference contacts. Public contact is email and LinkedIn only.
 
@@ -69,7 +69,10 @@ Public screenshots and case visuals currently in `assets/work/`:
 
 - `blade-original/` — Courtney's original Blade AI homepage
 - `brand-book/` — Blade AI brand guidelines pages
+- `blade-ai/` — Blade AI by Inertia banner and Groundbreak booth poster
 - `rgb-spectrum-home.jpg` — current rgb.com homepage for the RGB rebrand
+- `henrich-advisory-home.jpg` — Henrich Advisory homepage
+- `clients/` — Drawer AI, Ascent / Dr. Julie, Dr. Rick Perea, Hot Flash Health, MBCA, and Hello Hilltop pieces
 - `drawer-ai-home.jpg`, `drawer-case-studies.jpg`, `drawer-starr-case-study.jpg`
 - `qnect-early-connected-models.jpg`
 - `ascent-health-center.jpg`, `dr-rick-perea.jpg`
