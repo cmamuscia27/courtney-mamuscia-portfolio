@@ -54,6 +54,7 @@ Type is self-hosted (SIL Open Font License): Plus Jakarta Sans for headings and 
 | `index.html` | The page |
 | `styles.css` | Layout and palette |
 | `script.js` | Footer year, sticky header, mobile menu, scroll reveal |
+| `emme.js` | Scripted Emme chat. No API key. Answers only from facts already on the page. |
 | `404.html` | GitHub Pages missing-page screen |
 | `favicon.svg` | Tab icon |
 | `assets/courtney-mamuscia.webp` | Hero portrait, WebP, 800px wide |
@@ -79,6 +80,8 @@ Public screenshots and case visuals currently in `assets/work/`:
 - `ascent-health-center.jpg`, `dr-rick-perea.jpg`
 
 Do not replace the original Blade AI homepage with screenshots of the later live redesign. The Lovable preview screenshots sit alongside that original homepage.
+
+The preview includes Emme, a scripted chat. She is Courtney's daughter and answers visitor questions about Courtney from the portfolio only. If she does not know, she says so and points to Courtney's email and LinkedIn. Do not add an API key for this chat.
 
 Do not publish a client logo, unpublished case study, or quotation without permission. Do not invent metrics.
 

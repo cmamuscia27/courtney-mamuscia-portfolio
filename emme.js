@@ -1,0 +1,227 @@
+(function (root) {
+  var CONTACT = "email mom at courtneyjaret@mac.com or find her on linkedin. denver / remote.";
+
+  var INTENTS = [
+    {
+      id: "family",
+      keys: ["how old", "age", "sister", "brother", "dad", "father", "husband", "family", "school", "theatre", "theater", "where do you live", "home address", "phone"],
+      answer: "i'm mom's daughter, and that's the family stuff i'm allowed to share. ask me about her work instead. if you need her, " + CONTACT
+    },
+    {
+      id: "who-emme",
+      keys: ["who are you", "who is emme", "what's your name", "whats your name"],
+      answer: "hi, i'm emme. i'm courtney's daughter, and yes, i know her work better than she thinks 😌 ask me about mom. i only use what's already on this site."
+    },
+    {
+      id: "hello",
+      keys: ["hello", "hey", "yo", "sup"],
+      answer: "heyyy. i'm emme, mom's daughter. ask me about courtney: blade ai, rgb, drawer, the 2026 clients, whatever. i won't invent anything she didn't already put on this site."
+    },
+    {
+      id: "blade",
+      keys: ["blade", "inertia", "groundbreak", "brand book", "brand guidelines"],
+      answer: "blade ai is first on this page for a reason. mom led the inertia systems to blade ai launch and rebrand: positioning, packaging, messaging, the original website, press, and the credibility rebuild. she also made the brand book, the banner, and the groundbreak booth. that booth brought 120 qualified leads and a $3m+ potential arr pipeline. she ate. 🔥"
+    },
+    {
+      id: "original-site",
+      keys: ["original website", "original homepage", "find your fit", "construction data chaos", "lovable"],
+      answer: "the original blade ai homepage is the light one mom designed: blade ai by inertia, the find your fit quiz, and \"cut through the construction data chaos.\" the page also shows the later lovable preview screenshots. both are on the blade ai case, and the original is still her first homepage."
+    },
+    {
+      id: "rgb",
+      keys: ["rgb", "spectrum", "rgb.com", "video wall"],
+      answer: "mom was head of marketing at rgb spectrum from 2022 to 2025. she led the rebrand across messaging, positioning, visual identity, and narrative. the site says annual revenue went from about $9m to about $23m in three years, plus +20% mqls, +25% abm engagement, and +15% pipeline from strategic accounts. current site is rgb.com."
+    },
+    {
+      id: "henrich",
+      keys: ["henrich", "henrichadvisory"],
+      answer: "in 2026 mom has been fractional cmo through henrich advisory. she did the email and rebranding for henrich, and the current site is henrichadvisory.com. the email sample is not on the page yet, so i'm not going to invent the copy or any results."
+    },
+    {
+      id: "drawer",
+      keys: ["drawer", "sparky", "case stud", "open drawer"],
+      answer: "at drawer ai mom interviews customers for a storytelling program of about 40 case studies, plus g2 reviews and a monthly live user forum. published stories include starr electric, intermountain electric, and all star electric. she's also working with them on sparky. the site says drawer ai has nearly doubled revenue during the engagement."
+    },
+    {
+      id: "clients-2026",
+      keys: ["ascent", "julie", "rick perea", "dr rick", "hot flash", "mbca", "hello hilltop", "2026 client", "client work", "2026", "this year"],
+      answer: "in 2026 mom is fractional cmo through henrich advisory. that work includes the blade ai launch and rebrand, henrich email and rebranding, drawer ai storytelling, and qnect early connected models. the client pieces also show ascent / dr. julie, dr. rick perea, hot flash health, mbca, and hello hilltop. drafts and previews are labeled, and no extra metrics were invented for those."
+    },
+    {
+      id: "contact",
+      keys: ["contact", "email", "linkedin", "hire", "reach", "get in touch", "talk to"],
+      answer: "ok easy. " + CONTACT + " she does fractional cmo, consulting, and hands-on head of marketing. i can hype her. she still has to answer the email herself 💌"
+    },
+    {
+      id: "ai",
+      keys: ["ai agent", "grok", "agent team", "artificial intelligence", "chatgpt", "claude"],
+      answer: "mom built a grok bot agent team in 2026. they watch media, draft pitches, help with customer outreach, plan social, and scan markets. she still approves everything that ships. the agents do not publish on their own. also yes she uses claude and chatgpt daily. kind of gas, not gonna lie."
+    },
+    {
+      id: "results",
+      keys: ["metric", "results", "revenue", "pipeline", "mql", "numbers"],
+      answer: "the results board keeps each number with the company where it happened. examples already on the site: groundbreak 120 qualified leads and $3m+ potential arr pipeline; drawer ai nearly 2× revenue during the engagement; rgb about $9m to $23m in three years; verint +32% sales within six months and +50% press and analyst coverage. i don't mash those into one lifetime total, and i don't make up new ones."
+    },
+    {
+      id: "engage",
+      keys: ["fractional", "engage", "how does she work", "services", "90-day", "90 day", "audit", "abm program", "hire her"],
+      answer: "mom works as a fractional cmo, consultant, or hands-on head of marketing. the site lists fractional cmo, a 90-day gtm sprint, a marketing audit + growth plan, an abm program build, event and field marketing, and executive messaging. scope follows the problem. if you want to start, " + CONTACT
+    },
+    {
+      id: "who-courtney",
+      keys: ["who is courtney", "who is mom", "about courtney", "about mom", "what does she do", "what does mom do", "marketing generalist", "tell me about"],
+      answer: "ok so mom says she's a marketing generalist but like?? she literally figures out why buyers say yes 🔥 she's a fractional cmo and growth architect with 20+ years, deep in aec and construction tech. denver, working remotely. her line is: i lead the strategy. my ai agent team multiplies the execution."
+    },
+    {
+      id: "experience",
+      keys: ["experience", "career", "verint", "compass", "graphisoft", "assemble", "resume", "background", "where has she worked"],
+      answer: "the path on this site: graphisoft, then verint from 2006 to 2021, compass 2021 to 2022, rgb spectrum head of marketing 2022 to 2025, and henrich advisory fractional cmo from 2026. also interim cmo at assemble systems. 20+ years, not a made-up shorter number."
+    },
+    {
+      id: "location",
+      keys: ["where is she", "denver", "remote", "located", "location"],
+      answer: "denver, co / remote. that's the location line on the site. no street address, no phone. email and linkedin are the public contact."
+    },
+    {
+      id: "education",
+      keys: ["education", "college", "university", "degree", "school did"],
+      answer: "university of colorado, bachelor in business and marketing. also a web design certificate from rocky mountain digital arts center in denver."
+    }
+  ];
+
+  function normalize(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9+$×\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function scoreIntent(intent, query) {
+    var score = 0;
+    var padded = " " + query + " ";
+    intent.keys.forEach(function (key) {
+      var hit = key.length <= 3
+        ? padded.indexOf(" " + key + " ") !== -1
+        : query.indexOf(key) !== -1;
+      if (hit) score += key.length > 8 ? 3 : 2;
+    });
+    if (intent.id === "hello" && /^(hi|hey|hello|yo|sup)\b/.test(query)) score += 2;
+    return score;
+  }
+
+  function answerEmme(question) {
+    var query = normalize(question);
+    if (!query) {
+      return "ask me something about mom. blade ai, rgb, drawer, 2026 clients, how to hire her. i got you.";
+    }
+
+    var best = null;
+    var bestScore = 0;
+    INTENTS.forEach(function (intent) {
+      var score = scoreIntent(intent, query);
+      if (score > bestScore) {
+        best = intent;
+        bestScore = score;
+      }
+    });
+
+    if (!best || bestScore < 2) {
+      return "hmm i actually don't know that one, and i'm not gonna fake it 😅 i only answer from what's already on this site. if you need mom, " + CONTACT;
+    }
+    return best.answer;
+  }
+
+  root.answerEmme = answerEmme;
+
+  if (typeof document === "undefined") return;
+
+  var launch = document.getElementById("emme-launch");
+  var panel = document.getElementById("emme-panel");
+  var closeBtn = document.getElementById("emme-close");
+  var log = document.getElementById("emme-log");
+  var form = document.getElementById("emme-form");
+  var input = document.getElementById("emme-input");
+  var suggest = document.getElementById("emme-suggest");
+  if (!launch || !panel || !closeBtn || !log || !form || !input || !suggest) return;
+
+  var suggestions = [
+    "who is courtney?",
+    "what did she do for blade ai?",
+    "tell me about rgb spectrum",
+    "what is she doing in 2026?",
+    "how do i contact her?"
+  ];
+
+  function addMessage(text, who) {
+    var item = document.createElement("p");
+    item.className = "emme-msg emme-msg-" + who;
+    item.textContent = text;
+    log.appendChild(item);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    launch.setAttribute("aria-expanded", open ? "true" : "false");
+    document.body.classList.toggle("emme-open", open);
+    if (open) {
+      if (!log.childElementCount) {
+        addMessage("heyyy i'm emme, courtney's daughter. i know her work. ask me about mom, and i'll stick to what's already on this site ✨", "bot");
+      }
+      input.focus();
+    } else {
+      launch.focus();
+    }
+  }
+
+  suggestions.forEach(function (label) {
+    var chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "emme-chip";
+    chip.textContent = label;
+    chip.addEventListener("click", function () {
+      addMessage(label, "user");
+      addMessage(answerEmme(label), "bot");
+      input.focus();
+    });
+    suggest.appendChild(chip);
+  });
+
+  launch.addEventListener("click", function () {
+    setOpen(panel.hidden);
+  });
+  closeBtn.addEventListener("click", function () {
+    setOpen(false);
+  });
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var question = input.value.trim();
+    if (!question) return;
+    addMessage(question, "user");
+    addMessage(answerEmme(question), "bot");
+    input.value = "";
+    input.focus();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (panel.hidden) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setOpen(false);
+      return;
+    }
+    if (event.key !== "Tab") return;
+    var focusable = panel.querySelectorAll("button, input");
+    if (!focusable.length) return;
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+})(typeof window !== "undefined" ? window : globalThis);

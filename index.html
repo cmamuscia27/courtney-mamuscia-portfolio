@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/plus-jakarta-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/courtney-mamuscia.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -1433,6 +1433,30 @@
       <p><a href="mailto:courtneyjaret@mac.com">Email</a> · <a href="https://www.linkedin.com/in/courtneymamuscia/" rel="me noopener noreferrer" target="_blank">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a> · Denver, CO / Remote</p>
     </div>
   </footer>
+  <div class="emme" id="emme">
+    <button class="emme-launch" id="emme-launch" type="button" aria-expanded="false" aria-controls="emme-panel">
+      <span class="emme-avatar" aria-hidden="true">e</span>
+      <span>ask emme about my mom</span>
+    </button>
+    <section class="emme-panel" id="emme-panel" role="dialog" aria-modal="true" aria-labelledby="emme-title" hidden>
+      <header class="emme-head">
+        <span class="emme-avatar" aria-hidden="true">e</span>
+        <div>
+          <h2 id="emme-title">emme</h2>
+          <p>courtney's daughter. ask me about my mom.</p>
+        </div>
+        <button class="emme-close" id="emme-close" type="button">close</button>
+      </header>
+      <div class="emme-log" id="emme-log" aria-live="polite"></div>
+      <div class="emme-suggest" id="emme-suggest" aria-label="Suggested questions"></div>
+      <form class="emme-form" id="emme-form">
+        <label class="visually-hidden" for="emme-input">Ask Emme about Courtney</label>
+        <input id="emme-input" name="question" type="text" autocomplete="off" maxlength="240" placeholder="ask about mom...">
+        <button type="submit">send</button>
+      </form>
+    </section>
+  </div>
   <script src="script.js"></script>
+  <script src="emme.js"></script>
 </body>
 </html>
