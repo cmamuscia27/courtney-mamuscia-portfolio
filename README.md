@@ -82,7 +82,7 @@ Public screenshots and case visuals currently in `assets/work/`:
 
 Do not replace the original Blade AI homepage with screenshots of the later live redesign. The Lovable preview screenshots sit alongside that original homepage.
 
-The preview includes Emme, a scripted chat. She is Courtney's daughter and answers visitor questions about Courtney from the portfolio only. If she does not know, she says so and points to Courtney's email and LinkedIn. Do not add an API key for this chat. Her chat button and header use the square photo Courtney sent, `assets/emme-avatar.jpg`. Do not generate or retouch that likeness.
+The preview includes Emme, a scripted chat. She is Courtney's daughter and answers visitor questions about Courtney from the portfolio only, including paraphrases and conversational questions. If she does not know, she says so and points to Courtney's email and LinkedIn. Do not add an API key for this chat. Her chat button and header use the square photo Courtney sent, `assets/emme-avatar.jpg`. Do not generate or retouch that likeness.
 
 Do not publish a client logo, unpublished case study, or quotation without permission. Do not invent metrics.
 
