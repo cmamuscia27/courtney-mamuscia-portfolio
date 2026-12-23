@@ -75,7 +75,7 @@ Public screenshots and case visuals currently in `assets/work/`:
 - `blade-ai/` — Blade AI by Inertia banner and Groundbreak booth poster
 - `rgb-spectrum-home.jpg` — current rgb.com homepage for the RGB rebrand
 - `henrich-advisory-home.jpg` — Henrich Advisory homepage
-- `clients/` — Drawer AI, Ascent / Dr. Julie, Dr. Rick Perea, Hot Flash Health, MBCA, and Hello Hilltop pieces
+- `clients/` — Drawer AI, Ascent / Dr. Julie, Dr. Rick Perea (both speaker one-pager pages and the media one-pager), Hot Flash Health, MBCA, and Hello Hilltop pieces
 - `drawer-ai-home.jpg`, `drawer-case-studies.jpg`, `drawer-starr-case-study.jpg`
 - `qnect-early-connected-models.jpg`
 - `ascent-health-center.jpg`, `dr-rick-perea.jpg`
