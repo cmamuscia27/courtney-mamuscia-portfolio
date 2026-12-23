@@ -4,7 +4,7 @@ Personal site for Courtney Mamuscia, fractional CMO and growth architect. One st
 
 The December 2026 refresh adds AI-native marketing, a 2026 deliverables gallery, the Henrich Advisory timeline, the RGB Spectrum rebrand, and the Inertia Systems to Blade AI migration. Roles, dates, and metrics come from her AEC resume, the earlier site, and public pages. The site says **20+ years** of experience. Do not shorten that to "10+" or drop the plus.
 
-The work section opens with the Inertia Systems to Blade AI case: Courtney's original homepage, the brand book, the banner, and the Groundbreak booth poster. That case uses her original homepage export, not the later redesign on the live Inertia site. Brand-book pages come from Blade AI Brand Guidelines and Standards V1.0, August 2026.
+The work section opens with the Inertia Systems to Blade AI case. The case leads with screenshots from the Lovable website preview captured December 23, 2026, then Courtney's original homepage from Drive, the brand book, the banner, and the Groundbreak booth poster. Keep the original homepage in the case. Do not swap it for the later redesign on the live Inertia site. Brand-book pages come from Blade AI Brand Guidelines and Standards V1.0, August 2026.
 
 Do not add a street address, a phone number, or reference contacts. Public contact is email and LinkedIn only.
 
@@ -67,6 +67,7 @@ The `#year-2026` section is a card grid. To add a carousel, flyer, speaker one-p
 
 Public screenshots and case visuals currently in `assets/work/`:
 
+- `blade-lovable/` — selected screenshots from the Blade AI Lovable website preview
 - `blade-original/` — Courtney's original Blade AI homepage
 - `brand-book/` — Blade AI brand guidelines pages
 - `blade-ai/` — Blade AI by Inertia banner and Groundbreak booth poster
@@ -77,7 +78,7 @@ Public screenshots and case visuals currently in `assets/work/`:
 - `qnect-early-connected-models.jpg`
 - `ascent-health-center.jpg`, `dr-rick-perea.jpg`
 
-Do not replace the original Blade AI homepage with screenshots of the later live redesign.
+Do not replace the original Blade AI homepage with screenshots of the later live redesign. The Lovable preview screenshots sit alongside that original homepage.
 
 Do not publish a client logo, unpublished case study, or quotation without permission. Do not invent metrics.
 
