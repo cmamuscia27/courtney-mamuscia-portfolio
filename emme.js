@@ -3,8 +3,13 @@
 
   var INTENTS = [
     {
+      id: "phone",
+      keys: ["phone", "phone number", "telephone", "cell number", "mobile number", "her number", "call her", "cellphone"],
+      answer: "nope, i don't give out phone numbers. email courtneyjaret@mac.com or find her on linkedin. denver / remote. 💌"
+    },
+    {
       id: "family",
-      keys: ["how old", "age", "sister", "brother", "dad", "father", "husband", "family", "school", "theatre", "theater", "where do you live", "home address", "phone"],
+      keys: ["how old", "age", "sister", "brother", "dad", "father", "husband", "family", "school", "theatre", "theater", "where do you live", "home address"],
       answer: "i'm mom's daughter, and that's the family stuff i'm allowed to share. ask me about her work instead. if you need her, " + CONTACT
     },
     {
@@ -18,8 +23,13 @@
       answer: "heyyy. i'm emme, mom's daughter. ask me about courtney: blade ai, rgb, drawer, the 2026 clients, whatever. i won't invent anything she didn't already put on this site."
     },
     {
+      id: "good",
+      keys: ["good at her job", "good at her work", "is she good", "she good", "any good", "good at marketing", "recommend her", "should i hire", "why hire", "worth hiring", "hire her"],
+      answer: "yes. and i'm not just saying that because she's my mom 😌 the site already has the receipts. at rgb spectrum she helped scale annual revenue from about $9m to about $23m in three years. the blade ai groundbreak booth brought 120 qualified leads and a $3m+ potential arr pipeline. drawer ai has nearly doubled revenue during the engagement. she ate. if you want her, " + CONTACT
+    },
+    {
       id: "blade",
-      keys: ["blade", "inertia", "groundbreak", "brand book", "brand guidelines"],
+      keys: ["blade", "blade ai", "inertia", "groundbreak", "brand book", "brand guidelines"],
       answer: "blade ai is first on this page for a reason. mom led the inertia systems to blade ai launch and rebrand: positioning, packaging, messaging, the original website, press, and the credibility rebuild. she also made the brand book, the banner, and the groundbreak booth. that booth brought 120 qualified leads and a $3m+ potential arr pipeline. she ate. 🔥"
     },
     {
@@ -29,22 +39,22 @@
     },
     {
       id: "rgb",
-      keys: ["rgb", "spectrum", "rgb.com", "video wall"],
-      answer: "mom was head of marketing at rgb spectrum from 2022 to 2025. she led the rebrand across messaging, positioning, visual identity, and narrative. the site says annual revenue went from about $9m to about $23m in three years, plus +20% mqls, +25% abm engagement, and +15% pipeline from strategic accounts. current site is rgb.com."
+      keys: ["rgb", "rgb spectrum", "spectrum", "rgb.com", "video wall", "rebrand rgb"],
+      answer: "rgb is the rebrand. mom was head of marketing at rgb spectrum from 2022 to 2025, and she led the rebrand across messaging, positioning, visual identity, and narrative. rgb spectrum is the video wall processing company, and the current site is rgb.com. the site says annual revenue went from about $9m to about $23m in three years, plus +20% mqls, +25% abm engagement, and +15% pipeline from strategic accounts. she ate. 🔥"
     },
     {
       id: "henrich",
-      keys: ["henrich", "henrichadvisory"],
+      keys: ["henrich", "henrich advisory", "henrichadvisory"],
       answer: "in 2026 mom has been fractional cmo through henrich advisory. she did the email and rebranding for henrich, and the current site is henrichadvisory.com. the email sample is not on the page yet, so i'm not going to invent the copy or any results."
     },
     {
       id: "drawer",
-      keys: ["drawer", "sparky", "case stud", "open drawer"],
+      keys: ["drawer", "drawer ai", "sparky", "case stud", "open drawer"],
       answer: "at drawer ai mom interviews customers for a storytelling program of about 40 case studies, plus g2 reviews and a monthly live user forum. published stories include starr electric, intermountain electric, and all star electric. she's also working with them on sparky. the site says drawer ai has nearly doubled revenue during the engagement."
     },
     {
       id: "clients-2026",
-      keys: ["ascent", "julie", "rick perea", "dr rick", "hot flash", "mbca", "hello hilltop", "2026 client", "client work", "2026", "this year"],
+      keys: ["ascent", "julie", "rick perea", "dr rick", "perea", "hot flash", "mbca", "hello hilltop", "2026 client", "client work", "2026", "this year", "qnect"],
       answer: "in 2026 mom is fractional cmo through henrich advisory. that work includes the blade ai launch and rebrand, henrich email and rebranding, drawer ai storytelling, and qnect early connected models. the client pieces also show ascent / dr. julie, dr. rick perea, hot flash health, mbca, and hello hilltop. drafts and previews are labeled, and no extra metrics were invented for those."
     },
     {
@@ -64,12 +74,12 @@
     },
     {
       id: "engage",
-      keys: ["fractional", "engage", "how does she work", "services", "90-day", "90 day", "audit", "abm program", "hire her"],
+      keys: ["fractional", "engage", "how does she work", "services", "90-day", "90 day", "audit", "abm program"],
       answer: "mom works as a fractional cmo, consultant, or hands-on head of marketing. the site lists fractional cmo, a 90-day gtm sprint, a marketing audit + growth plan, an abm program build, event and field marketing, and executive messaging. scope follows the problem. if you want to start, " + CONTACT
     },
     {
       id: "who-courtney",
-      keys: ["who is courtney", "who is mom", "about courtney", "about mom", "what does she do", "what does mom do", "marketing generalist", "tell me about"],
+      keys: ["who is courtney", "who is mom", "about courtney", "about mom", "what does she do", "what does mom do", "marketing generalist", "tell me about courtney", "tell me about mom", "tell me about her"],
       answer: "ok so mom says she's a marketing generalist but like?? she literally figures out why buyers say yes 🔥 she's a fractional cmo and growth architect with 20+ years, deep in aec and construction tech. denver, working remotely. her line is: i lead the strategy. my ai agent team multiplies the execution."
     },
     {
@@ -89,6 +99,24 @@
     }
   ];
 
+  var TOPIC_IDS = {
+    blade: true,
+    "original-site": true,
+    rgb: true,
+    henrich: true,
+    drawer: true,
+    "clients-2026": true,
+    phone: true,
+    good: true,
+    contact: true,
+    ai: true,
+    results: true,
+    engage: true,
+    experience: true,
+    location: true,
+    education: true
+  };
+
   function normalize(text) {
     return String(text || "")
       .toLowerCase()
@@ -97,14 +125,79 @@
       .trim();
   }
 
+  function editDistance(a, b) {
+    if (a === b) return 0;
+    if (!a.length) return b.length;
+    if (!b.length) return a.length;
+    var prev = [];
+    var i;
+    var j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var cur = [i];
+      for (j = 1; j <= b.length; j++) {
+        var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+        if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) {
+          cur[j] = Math.min(cur[j], prev[j - 2] + 1);
+        }
+      }
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+
+  function allowedTypos(word) {
+    if (word.length <= 3) return 0;
+    if (word.length <= 6) return 1;
+    return 2;
+  }
+
+  function isTransposition(a, b) {
+    if (a.length !== b.length || a.length < 3) return false;
+    var diffs = [];
+    for (var i = 0; i < a.length; i++) {
+      if (a.charAt(i) !== b.charAt(i)) diffs.push(i);
+    }
+    return diffs.length === 2 && diffs[1] === diffs[0] + 1 &&
+      a.charAt(diffs[0]) === b.charAt(diffs[1]) &&
+      a.charAt(diffs[1]) === b.charAt(diffs[0]);
+  }
+
+  function tokenHits(token, word) {
+    if (!token || !word) return false;
+    if (token === word) return true;
+    if (word.length <= 3) return isTransposition(token, word);
+    if (token.length >= 3 && word.indexOf(token) === 0 && word.length - token.length <= 2) return true;
+    if (Math.abs(token.length - word.length) > allowedTypos(word)) return false;
+    return editDistance(token, word) <= allowedTypos(word);
+  }
+
+  function keyHits(query, key) {
+    var padded = " " + query + " ";
+    if (key.length <= 3) {
+      if (padded.indexOf(" " + key + " ") !== -1) return 3;
+    } else if (query.indexOf(key) !== -1) {
+      return key.length > 8 ? 4 : 3;
+    }
+
+    var keyWords = key.split(" ");
+    var tokens = query.split(" ");
+    var matched = 0;
+    keyWords.forEach(function (word) {
+      var hit = tokens.some(function (token) {
+        return tokenHits(token, word);
+      });
+      if (hit) matched += 1;
+    });
+    if (matched === keyWords.length && keyWords.length) return keyWords.length > 1 ? 3 : 2;
+    return 0;
+  }
+
   function scoreIntent(intent, query) {
     var score = 0;
-    var padded = " " + query + " ";
     intent.keys.forEach(function (key) {
-      var hit = key.length <= 3
-        ? padded.indexOf(" " + key + " ") !== -1
-        : query.indexOf(key) !== -1;
-      if (hit) score += key.length > 8 ? 3 : 2;
+      score += keyHits(query, key);
     });
     if (intent.id === "hello" && /^(hi|hey|hello|yo|sup)\b/.test(query)) score += 2;
     return score;
@@ -118,13 +211,23 @@
 
     var best = null;
     var bestScore = 0;
+    var topicBest = null;
+    var topicScore = 0;
     INTENTS.forEach(function (intent) {
       var score = scoreIntent(intent, query);
       if (score > bestScore) {
         best = intent;
         bestScore = score;
       }
+      if (TOPIC_IDS[intent.id] && score > topicScore) {
+        topicBest = intent;
+        topicScore = score;
+      }
     });
+
+    if (topicBest && topicScore >= 2 && (!best || best.id === "who-courtney" || best.id === "hello" || topicScore >= bestScore)) {
+      return topicBest.answer;
+    }
 
     if (!best || bestScore < 2) {
       return "hmm i actually don't know that one, and i'm not gonna fake it 😅 i only answer from what's already on this site. if you need mom, " + CONTACT;
