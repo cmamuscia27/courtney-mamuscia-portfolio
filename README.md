@@ -54,7 +54,8 @@ Type is self-hosted (SIL Open Font License): Plus Jakarta Sans for headings and 
 | `index.html` | The page |
 | `styles.css` | Layout and palette |
 | `script.js` | Footer year, sticky header, mobile menu, scroll reveal |
-| `emme.js` | Scripted Emme chat. No API key. Answers only from facts already on the page. |
+| `emme.js` | Scripted Emme chat. No API key. Loads answers from `emme-responses.json`. |
+| `emme-responses.json` | Editable Emme response database: topic ids, trigger phrases, and answer text. |
 | `assets/emme-avatar.jpg` | Square photo Courtney sent for Emme's chat avatar |
 | `404.html` | GitHub Pages missing-page screen |
 | `favicon.svg` | Tab icon |
@@ -82,7 +83,7 @@ Public screenshots and case visuals currently in `assets/work/`:
 
 Do not replace the original Blade AI homepage with screenshots of the later live redesign. The Lovable preview screenshots sit alongside that original homepage.
 
-The preview includes Emme, a scripted chat. She is Courtney's daughter and answers visitor questions about Courtney from the portfolio only, including paraphrases and conversational questions. If she does not know, she says so and points to Courtney's email and LinkedIn. Do not add an API key for this chat. Her chat button and header use the square photo Courtney sent, `assets/emme-avatar.jpg`. Do not generate or retouch that likeness.
+The preview includes Emme, a scripted chat. She is Courtney's daughter and answers visitor questions about Courtney from the portfolio only, including paraphrases and conversational questions. Her answers live in `emme-responses.json`, so the wording and trigger phrases can be updated without rewriting the chat logic. If she does not know, she says so and points to Courtney's email and LinkedIn. Do not add an API key for this chat. Her chat button and header use the square photo Courtney sent, `assets/emme-avatar.jpg`. Do not generate or retouch that likeness.
 
 Do not publish a client logo, unpublished case study, or quotation without permission. Do not invent metrics.
 
