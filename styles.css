@@ -1844,16 +1844,14 @@ section[id],
   box-shadow: 0 10px 30px rgba(16, 16, 16, 0.22);
 }
 .emme-avatar {
-  display: inline-grid;
-  place-items: center;
+  display: block;
   width: 2.4rem;
   height: 2.4rem;
+  max-width: none;
   border-radius: 50%;
-  background: var(--red);
-  color: var(--white);
-  font-family: var(--display);
-  font-weight: 600;
-  text-transform: lowercase;
+  object-fit: cover;
+  object-position: center;
+  background: var(--cream);
   flex: 0 0 auto;
 }
 .emme-panel {
